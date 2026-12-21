@@ -1,50 +1,24 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174c3c"><title>समग्र परिवार खोज</title>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174c3c"><title>समग्र परिवार खोज पोर्टल</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:#183329;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}.hero{background:linear-gradient(125deg,#123e32,#237653);color:#fff;text-align:center;padding:28px 16px 42px}.hero h1{margin:8px 0;font-size:clamp(24px,5vw,34px)}.hero p{margin:0;color:#dcefe4}.wrap{max-width:1050px;margin:-20px auto 30px;padding:0 14px}.panel{background:#fff;border:1px solid #e0e9e3;border-radius:18px;padding:20px;box-shadow:0 10px 30px #153b2b12}.notice{background:#fff8e6;border:1px solid #efdfad;border-radius:12px;padding:12px;margin-bottom:16px;font-size:14px;color:#614c18}.pick{display:block;border:2px dashed #9bb9a5;border-radius:14px;padding:22px;text-align:center;background:#f8fbf8}.pick input{display:block;margin:12px auto 0;max-width:100%}.status{margin:14px 0;color:#53675b;font-size:14px}label{font-weight:650;display:block;margin:16px 0 7px}.search{display:flex;gap:8px}.search input{flex:1;min-width:0;border:1px solid #cbd9d0;border-radius:10px;padding:12px;font:inherit;font-size:16px}.search button{background:#176b4a;color:white;border:0;border-radius:10px;padding:0 18px;font:inherit;font-weight:650}.hint{font-size:13px;color:#68796e;margin-top:7px}.tablewrap{overflow:auto;margin-top:14px;border:1px solid #e0e9e3;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e8eee9;vertical-align:top}th{background:#edf5ef;position:sticky;top:0}tr:last-child td{border-bottom:0}.count{font-size:14px;color:#53675b;margin-top:20px}.empty{text-align:center;padding:25px;color:#748278}.foot{text-align:center;color:#7b8b80;font-size:12px;padding:20px}button{cursor:pointer}@media(max-width:560px){.search{flex-direction:column}.search button{padding:12px}}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f3;color:#17372a;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}.hero{background:linear-gradient(125deg,#123e32,#267b55);color:white;text-align:center;padding:30px 16px 48px}.hero h1{margin:8px 0;font-size:clamp(25px,5vw,36px)}.hero p{margin:0;color:#e0f0e6}.wrap{max-width:850px;margin:-24px auto 30px;padding:0 14px}.panel{background:white;border:1px solid #e0e9e3;border-radius:18px;padding:20px;box-shadow:0 10px 30px #153b2b12}.intro{color:#617267;font-size:14px;margin:0 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}input{width:100%;border:1px solid #cbd9d0;border-radius:10px;padding:12px;font:inherit;font-size:16px;outline-color:#267b55}.actions{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}.primary{background:#176b4a;color:white}.secondary{background:#edf3ef;color:#254b37}.notice{margin-top:18px;background:#fff8e7;border:1px solid #eedfae;border-radius:12px;padding:13px;color:#66521e;font-size:14px}.results{margin-top:20px}.empty{padding:24px 10px;text-align:center;color:#78877d;background:#f8faf8;border-radius:12px}.foot{text-align:center;color:#7b8b80;font-size:12px;padding:20px}@media(max-width:560px){.grid{grid-template-columns:1fr}.actions{flex-direction:column}.btn{width:100%}}
 </style></head><body>
-<header class="hero"><div>ग्राम पंचायत डिजिटल सुविधा</div><h1>समग्र परिवार खोज</h1><p>अपनी Excel शीट से रिकॉर्ड खोजें</p></header>
+<header class="hero"><div>ग्राम पंचायत डिजिटल सुविधा</div><h1>समग्र परिवार खोज</h1><p>गाँव के परिवारों का रिकॉर्ड आसानी से खोजें</p></header>
 <main class="wrap"><section class="panel">
-<div class="notice"><b>डेटा की गोपनीयता:</b> Excel फाइल आपके डिवाइस के ब्राउज़र में ही पढ़ी जाती है। रिकॉर्ड इस वेबसाइट या सर्वर पर अपलोड नहीं होते। साझा/पब्लिक डिवाइस पर फाइल खोलने से बचें।</div>
-<div class="pick"><b>अपनी असली Excel फाइल चुनें</b><div class="hint">.xlsx या .xls फाइल चुनें</div><input id="file" type="file" accept=".xlsx,.xls"></div>
-<div class="status" id="status">पहले Excel फाइल चुनें।</div>
-<label for="q">किसी भी कॉलम में खोजें</label><div class="search"><input id="q" type="search" placeholder="नाम, पिता का नाम, समग्र ID, मोबाइल के अंक आदि" disabled><button id="clear" disabled>साफ करें</button></div>
-<div class="hint">खोज आपके डिवाइस पर لوکل طور پر ہوگی۔ نتیجے میں Excel کی متعلقہ قطار کے تمام کالم دکھائے جائیں گے۔</div>
-<div class="count" id="count"></div><div id="out"><div class="empty">Excel فائل منتخب کرنے کے بعد نتائج یہاں دکھیں گے۔</div></div>
-</section><div class="foot">समग्र परिवार खोज • लोकल टेस्ट संस्करण</div></main>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<p class="intro">नीचे उपलब्ध जानकारी भरकर रिकॉर्ड खोजने के लिए पोर्टल का प्रारूप तैयार है।</p>
+<div class="grid">
+<div><label for="name">सदस्य का नाम</label><input id="name" placeholder="नाम लिखें"></div>
+<div><label for="father">पिता / पति का नाम</label><input id="father" placeholder="नाम लिखें"></div>
+<div><label for="samagra">समग्र ID</label><input id="samagra" inputmode="numeric" placeholder="समग्र ID"></div>
+<div><label for="family">परिवार ID</label><input id="family" inputmode="numeric" placeholder="परिवार ID"></div>
+<div><label for="mobile">मोबाइल के आखिरी 4 अंक</label><input id="mobile" inputmode="numeric" maxlength="4" placeholder="चार अंक"></div>
+</div>
+<div class="actions"><button class="btn primary" id="search">रिकॉर्ड खोजें</button><button class="btn secondary" id="reset">साफ करें</button></div>
+<div class="notice"><b>डेटा कनेक्शन बाकी है:</b> यह खोज-पेज का तैयार प्रारूप है। गाँव वालों को ऑनलाइन रिकॉर्ड दिखाने के लिए Excel डेटा को सुरक्षित सर्वर से जोड़ना और PIN की जाँच सर्वर पर लगाना बाकी है। अभी इस पेज पर वास्तविक रिकॉर्ड लोड नहीं होते।</div>
+<div class="results" id="results"><div class="empty">खोज का परिणाम यहाँ दिखाई देगा।</div></div>
+</section><div class="foot">समग्र परिवार खोज पोर्टल</div></main>
 <script>
-let rows=[],headers=[];
-const file=document.getElementById('file'),q=document.getElementById('q'),out=document.getElementById('out'),status=document.getElementById('status'),count=document.getElementById('count'),clear=document.getElementById('clear');
-file.addEventListener('change',async()=>{
- const f=file.files&&file.files[0];if(!f)return;
- if(!window.XLSX){status.textContent='Excel વાંચવાની લાઇબ્રેરી લોડ ન થઈ. ઇન્ટરનેટ ચાલુ કરીને પેજ ફરી ખોલો.';return}
- try{
-  const data=await f.arrayBuffer(),wb=XLSX.read(data,{type:'array'});
-  const sheet=wb.Sheets[wb.SheetNames[0]];
-  const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:''});
-  if(!matrix.length){throw new Error('ફાઇલમાં ડેટા મળ્યો નથી')}
-  headers=matrix[0].map((x,i)=>String(x||('કૉલમ '+(i+1))));
-  rows=matrix.slice(1).filter(r=>r.some(v=>String(v??'').trim()!=='')).map(r=>Object.fromEntries(headers.map((h,i)=>[h,String(r[i]??'')])));
-  status.textContent='ફાઇલ તૈયાર: '+f.name+' · '+rows.length+' રેકોર્ડ · '+headers.length+' કૉલમ';
-  q.disabled=false;clear.disabled=false;q.value='';render();
- }catch(e){status.textContent='ફાઇલ વાંચવામાં સમસ્યા: '+e.message;rows=[];headers=[];out.innerHTML=''}
-});
-function render(){
- const term=q.value.trim().toLocaleLowerCase();
- if(!rows.length){count.textContent='';return}
- const matches=term?rows.filter(r=>Object.values(r).some(v=>String(v).toLocaleLowerCase().includes(term))):[];
- count.textContent=term?matches.length+' મેળ ખાતા રેકોર્ડ':'શોધ માટે શબ્દ અથવા નંબર લખો';
- out.replaceChildren();
- if(!term){out.innerHTML='<div class="empty">શોધ શરૂ કરવા માટે ઉપર લખો.</div>';return}
- if(!matches.length){out.innerHTML='<div class="empty">કોઈ રેકોર્ડ મળ્યો નથી.</div>';return}
- const table=document.createElement('div');table.className='tablewrap';const t=document.createElement('table'),thead=document.createElement('thead'),hr=document.createElement('tr');
- headers.forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.append(th)});thead.append(hr);t.append(thead);
- const body=document.createElement('tbody');
- matches.slice(0,300).forEach(r=>{const tr=document.createElement('tr');headers.forEach(h=>{const td=document.createElement('td');td.textContent=r[h]||'—';tr.append(td)});body.append(tr)});
- t.append(body);table.append(t);out.append(table);
- if(matches.length>300){const p=document.createElement('p');p.className='hint';p.textContent='પ્રથમ 300 પરિણામો બતાવ્યા છે. શોધ વધુ ચોક્કસ બનાવો.';out.append(p)}
-}
-q.addEventListener('input',render);
-clear.addEventListener('click',()=>{q.value='';render();q.focus()});
+const ids=['name','father','samagra','family','mobile'];
+document.getElementById('search').addEventListener('click',()=>{const filled=ids.some(id=>document.getElementById(id).value.trim());document.getElementById('results').innerHTML=filled?'<div class="empty">डेटा कनेक्शन और सुरक्षित PIN व्यवस्था जुड़ने के बाद मिलते-जुलते रिकॉर्ड यहाँ दिखेंगे।</div>':'<div class="empty">खोज के लिए कम-से-कम एक जानकारी लिखें।</div>'});
+document.getElementById('reset').addEventListener('click',()=>{ids.forEach(id=>document.getElementById(id).value='');document.getElementById('results').innerHTML='<div class="empty">खोज का परिणाम यहाँ दिखाई देगा।</div>'});
 </script></body></html>
