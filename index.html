@@ -1,71 +1,50 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#174c3c">
-<title>समग्र परिवार खोज — टेस्ट पोर्टल</title>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174c3c"><title>समग्र परिवार खोज</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#172b25;background:#f3f7f4}
-*{box-sizing:border-box}body{margin:0}.top{background:linear-gradient(125deg,#123e32,#237653);color:white;padding:28px 18px 42px;text-align:center}
-.top h1{font-size:clamp(24px,5vw,34px);margin:4px 0 8px}.top p{margin:0;color:#d9eee4}
-.wrap{max-width:920px;margin:-20px auto 40px;padding:0 14px}.panel{background:white;border:1px solid #e0e9e3;border-radius:18px;padding:20px;box-shadow:0 10px 30px #153b2b12}
-.note{background:#fff8e6;border:1px solid #f1dfaa;color:#624c14;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
-label{display:block;font-weight:650;margin:0 0 8px}.searchrow{display:flex;gap:9px}.searchrow input{flex:1;min-width:0;border:1px solid #cbd9d0;border-radius:11px;padding:13px;font:inherit;font-size:16px;outline:none}.searchrow input:focus{border-color:#27845d;box-shadow:0 0 0 3px #27845d20}
-button{border:0;background:#176b4a;color:#fff;border-radius:11px;padding:0 20px;font:inherit;font-weight:650;cursor:pointer}button:hover{background:#10563b}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.filters button{background:#edf4ef;color:#28533d;padding:8px 13px;font-size:14px}.filters button.active{background:#d8eee0;color:#125b38;outline:1px solid #8fc5a3}
-.meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:22px 2px 10px;color:#617369;font-size:14px}.results{display:grid;gap:10px}.person{border:1px solid #e1e9e3;border-radius:13px;padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}.person h3{font-size:17px;margin:0 0 4px}.person p{margin:0;color:#617369;font-size:14px}.tag{font-size:12px;background:#edf4ef;color:#38624a;padding:5px 8px;border-radius:20px;white-space:nowrap}
-.empty{text-align:center;color:#718077;padding:28px 10px}.foot{text-align:center;color:#819087;font-size:12px;padding:20px}
-@media(max-width:540px){.searchrow{flex-direction:column}.searchrow button{padding:12px}.person{align-items:flex-start}.tag{white-space:normal}}
-</style>
-</head>
-<body>
-<header class="top"><div>ग्राम पंचायत डिजिटल सुविधा</div><h1>समग्र परिवार खोज</h1><p>नाम या पिता के नाम से रिकॉर्ड खोजें</p></header>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:#183329;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}.hero{background:linear-gradient(125deg,#123e32,#237653);color:#fff;text-align:center;padding:28px 16px 42px}.hero h1{margin:8px 0;font-size:clamp(24px,5vw,34px)}.hero p{margin:0;color:#dcefe4}.wrap{max-width:1050px;margin:-20px auto 30px;padding:0 14px}.panel{background:#fff;border:1px solid #e0e9e3;border-radius:18px;padding:20px;box-shadow:0 10px 30px #153b2b12}.notice{background:#fff8e6;border:1px solid #efdfad;border-radius:12px;padding:12px;margin-bottom:16px;font-size:14px;color:#614c18}.pick{display:block;border:2px dashed #9bb9a5;border-radius:14px;padding:22px;text-align:center;background:#f8fbf8}.pick input{display:block;margin:12px auto 0;max-width:100%}.status{margin:14px 0;color:#53675b;font-size:14px}label{font-weight:650;display:block;margin:16px 0 7px}.search{display:flex;gap:8px}.search input{flex:1;min-width:0;border:1px solid #cbd9d0;border-radius:10px;padding:12px;font:inherit;font-size:16px}.search button{background:#176b4a;color:white;border:0;border-radius:10px;padding:0 18px;font:inherit;font-weight:650}.hint{font-size:13px;color:#68796e;margin-top:7px}.tablewrap{overflow:auto;margin-top:14px;border:1px solid #e0e9e3;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e8eee9;vertical-align:top}th{background:#edf5ef;position:sticky;top:0}tr:last-child td{border-bottom:0}.count{font-size:14px;color:#53675b;margin-top:20px}.empty{text-align:center;padding:25px;color:#748278}.foot{text-align:center;color:#7b8b80;font-size:12px;padding:20px}button{cursor:pointer}@media(max-width:560px){.search{flex-direction:column}.search button{padding:12px}}
+</style></head><body>
+<header class="hero"><div>ग्राम पंचायत डिजिटल सुविधा</div><h1>समग्र परिवार खोज</h1><p>अपनी Excel शीट से रिकॉर्ड खोजें</p></header>
 <main class="wrap"><section class="panel">
-<div class="note"><strong>टेस्ट मोड:</strong> यह पेज अभी नमूना रिकॉर्ड से चलता है। असली गाँव के रिकॉर्ड इसमें अपलोड या सार्वजनिक नहीं किए गए हैं।</div>
-<label for="q">खोजने के लिए नाम या पिता का नाम लिखें</label>
-<div class="searchrow"><input id="q" type="search" placeholder="जैसे: गोविंद या रमेश" autocomplete="off"><button id="search">खोजें</button></div>
-<div class="filters" aria-label="खोज का प्रकार"><button class="active" data-mode="all">सभी</button><button data-mode="name">सदस्य का नाम</button><button data-mode="father">पिता का नाम</button></div>
-<div class="meta"><span id="count">नमूना रिकॉर्ड</span><span>टेस्ट डेटा</span></div>
-<div class="results" id="results" aria-live="polite"></div>
-</section><div class="foot">समग्र परिवार खोज • प्रारंभिक टेस्ट संस्करण</div></main>
+<div class="notice"><b>डेटा की गोपनीयता:</b> Excel फाइल आपके डिवाइस के ब्राउज़र में ही पढ़ी जाती है। रिकॉर्ड इस वेबसाइट या सर्वर पर अपलोड नहीं होते। साझा/पब्लिक डिवाइस पर फाइल खोलने से बचें।</div>
+<div class="pick"><b>अपनी असली Excel फाइल चुनें</b><div class="hint">.xlsx या .xls फाइल चुनें</div><input id="file" type="file" accept=".xlsx,.xls"></div>
+<div class="status" id="status">पहले Excel फाइल चुनें।</div>
+<label for="q">किसी भी कॉलम में खोजें</label><div class="search"><input id="q" type="search" placeholder="नाम, पिता का नाम, समग्र ID, मोबाइल के अंक आदि" disabled><button id="clear" disabled>साफ करें</button></div>
+<div class="hint">खोज आपके डिवाइस पर لوکل طور پر ہوگی۔ نتیجے میں Excel کی متعلقہ قطار کے تمام کالم دکھائے جائیں گے۔</div>
+<div class="count" id="count"></div><div id="out"><div class="empty">Excel فائل منتخب کرنے کے بعد نتائج یہاں دکھیں گے۔</div></div>
+</section><div class="foot">समग्र परिवार खोज • लोकल टेस्ट संस्करण</div></main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-const records=[
- {name:"गोविंद शर्मा",father:"रमेश शर्मा",family:"शर्मा परिवार",village:"नमूना गाँव"},
- {name:"गोविंद पटेल",father:"मोहन पटेल",family:"पटेल परिवार",village:"नमूना गाँव"},
- {name:"गोविंद चौहान",father:"कैलाश चौहान",family:"चौहान परिवार",village:"नमूना गाँव"},
- {name:"अमित शर्मा",father:"गोविंद शर्मा",family:"शर्मा परिवार",village:"नमूना गाँव"},
- {name:"सीमा पटेल",father:"मोहन पटेल",family:"पटेल परिवार",village:"नमूना गाँव"},
- {name:"राहुल वर्मा",father:"सुरेश वर्मा",family:"वर्मा परिवार",village:"नमूना गाँव"},
- {name:"पूजा चौहान",father:"कैलाश चौहान",family:"चौहान परिवार",village:"नमूना गाँव"},
- {name:"अजय यादव",father:"रामलाल यादव",family:"यादव परिवार",village:"नमूना गाँव"}
-];
-let mode="all";
-const q=document.getElementById("q"), results=document.getElementById("results"), count=document.getElementById("count");
+let rows=[],headers=[];
+const file=document.getElementById('file'),q=document.getElementById('q'),out=document.getElementById('out'),status=document.getElementById('status'),count=document.getElementById('count'),clear=document.getElementById('clear');
+file.addEventListener('change',async()=>{
+ const f=file.files&&file.files[0];if(!f)return;
+ if(!window.XLSX){status.textContent='Excel વાંચવાની લાઇબ્રેરી લોડ ન થઈ. ઇન્ટરનેટ ચાલુ કરીને પેજ ફરી ખોલો.';return}
+ try{
+  const data=await f.arrayBuffer(),wb=XLSX.read(data,{type:'array'});
+  const sheet=wb.Sheets[wb.SheetNames[0]];
+  const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:''});
+  if(!matrix.length){throw new Error('ફાઇલમાં ડેટા મળ્યો નથી')}
+  headers=matrix[0].map((x,i)=>String(x||('કૉલમ '+(i+1))));
+  rows=matrix.slice(1).filter(r=>r.some(v=>String(v??'').trim()!=='')).map(r=>Object.fromEntries(headers.map((h,i)=>[h,String(r[i]??'')])));
+  status.textContent='ફાઇલ તૈયાર: '+f.name+' · '+rows.length+' રેકોર્ડ · '+headers.length+' કૉલમ';
+  q.disabled=false;clear.disabled=false;q.value='';render();
+ }catch(e){status.textContent='ફાઇલ વાંચવામાં સમસ્યા: '+e.message;rows=[];headers=[];out.innerHTML=''}
+});
 function render(){
- const term=q.value.trim().toLocaleLowerCase("hi");
- const found=records.filter(r=>{
-  if(!term)return false;
-  const n=r.name.toLocaleLowerCase("hi"),f=r.father.toLocaleLowerCase("hi");
-  return mode==="name"?n.includes(term):mode==="father"?f.includes(term):(n.includes(term)||f.includes(term));
- });
- count.textContent=found.length+" रिकॉर्ड मिले";
- results.replaceChildren();
- if(!term){count.textContent="खोज शुरू करने के लिए नाम लिखें";results.innerHTML='<div class="empty">ऊपर नाम या पिता का नाम लिखकर खोजें।</div>';return}
- if(!found.length){results.innerHTML='<div class="empty">कोई मिलान नहीं मिला। दूसरा नाम लिखकर देखें।</div>';return}
- found.forEach(r=>{
-  const card=document.createElement("article");card.className="person";
-  const info=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");
-  h.textContent=r.name;p.textContent="पिता का नाम: "+r.father+" · "+r.family;
-  info.append(h,p);const tag=document.createElement("span");tag.className="tag";tag.textContent="नमूना रिकॉर्ड";
-  card.append(info,tag);results.append(card);
- });
+ const term=q.value.trim().toLocaleLowerCase();
+ if(!rows.length){count.textContent='';return}
+ const matches=term?rows.filter(r=>Object.values(r).some(v=>String(v).toLocaleLowerCase().includes(term))):[];
+ count.textContent=term?matches.length+' મેળ ખાતા રેકોર્ડ':'શોધ માટે શબ્દ અથવા નંબર લખો';
+ out.replaceChildren();
+ if(!term){out.innerHTML='<div class="empty">શોધ શરૂ કરવા માટે ઉપર લખો.</div>';return}
+ if(!matches.length){out.innerHTML='<div class="empty">કોઈ રેકોર્ડ મળ્યો નથી.</div>';return}
+ const table=document.createElement('div');table.className='tablewrap';const t=document.createElement('table'),thead=document.createElement('thead'),hr=document.createElement('tr');
+ headers.forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.append(th)});thead.append(hr);t.append(thead);
+ const body=document.createElement('tbody');
+ matches.slice(0,300).forEach(r=>{const tr=document.createElement('tr');headers.forEach(h=>{const td=document.createElement('td');td.textContent=r[h]||'—';tr.append(td)});body.append(tr)});
+ t.append(body);table.append(t);out.append(table);
+ if(matches.length>300){const p=document.createElement('p');p.className='hint';p.textContent='પ્રથમ 300 પરિણામો બતાવ્યા છે. શોધ વધુ ચોક્કસ બનાવો.';out.append(p)}
 }
-document.getElementById("search").addEventListener("click",render);
-q.addEventListener("keydown",e=>{if(e.key==="Enter")render()});
-document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
- mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));render();
-}));
-render();
-</script>
-</body></html>
+q.addEventListener('input',render);
+clear.addEventListener('click',()=>{q.value='';render();q.focus()});
+</script></body></html>
