@@ -6,14 +6,14 @@
 </style></head><body>
 <header class="hero"><div>ग्राम पंचायत डिजिटल सुविधा</div><h1>समग्र परिवार खोज</h1><p>नाम, समग्र ID, परिवार ID और मोबाइल के आखिरी 4 अंकों से खोजें</p></header>
 <main class="wrap">
-<section class="panel"><h3>1. Excel डेटा चुनें</h3><p class="intro">अपने GitHub repository से <b>FamilyMember new list11.xlsx</b> डाउनलोड करके यहाँ चुनें। Excel आपके ब्राउज़र में ही पढ़ी जाएगी।</p><div class="upload"><input id="file" type="file" accept=".xlsx,.xls"><span id="status" class="status">अभी Excel लोड नहीं हुई है।</span></div></section>
+<section class="panel"><h3>1. GitHub से डेटा</h3><p class="intro">Excel फाइल GitHub से अपने-आप लोड होती है। किसी को अलग से अपलोड करने की जरूरत नहीं है।</p><div class="upload"><span id="status" class="status">GitHub से Excel लोड हो रही है...</span><button class="btn secondary" id="reload">डेटा फिर से लोड करें</button></div></section>
 <section class="panel"><h3>2. रिकॉर्ड खोजें</h3><p class="intro">नीचे दिए गए किसी भी एक खाने में जानकारी डालें। सभी खाने भरने की जरूरत नहीं है।</p><div class="grid">
 <div><label for="name">सदस्य का नाम</label><input id="name" placeholder="नाम लिखें"></div>
 <div><label for="father">पिता / पति का नाम</label><input id="father" placeholder="नाम लिखें"></div>
 <div><label for="samagra">समग्र ID</label><input id="samagra" placeholder="समग्र ID"></div>
 <div><label for="family">परिवार ID</label><input id="family" placeholder="परिवार ID"></div>
 <div><label for="mobile">मोबाइल के आखिरी 4 अंक</label><input id="mobile" maxlength="4" inputmode="numeric" placeholder="चार अंक"></div>
-</div><div class="actions"><button class="btn primary" id="search">रिकॉर्ड खोजें</button><button class="btn secondary" id="reset">साफ करें</button></div><div class="results" id="results"><div class="empty">पहले Excel फ़ाइल चुनें।</div></div></section>
+</div><div class="actions"><button class="btn primary" id="search">रिकॉर्ड खोजें</button><button class="btn secondary" id="reset">साफ करें</button></div><div class="results" id="results"><div class="empty">GitHub से डेटा लोड हो रहा है...</div></div></section>
 <div class="foot">समग्र परिवार खोज पोर्टल</div></main>
 <script>
 let rows=[],headers=[],familyKey=null;
@@ -21,7 +21,7 @@ const $=id=>document.getElementById(id);
 function norm(s){return String(s??'').toLowerCase().replace(/[\\s_\\-./()]/g,'').replace(/[ः:]/g,'')}
 function findKey(words){return headers.find(h=>words.some(w=>norm(h).includes(norm(w))))}
 function val(r,words){const k=findKey(words);return k?String(r[k]??'').trim():''}
-$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const buf=await f.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{defval:''});headers=rows.length?Object.keys(rows[0]):[];familyKey=findKey(['familyid','परिवारसमग्र','परिवारआईडी','परिवार id']);$('status').textContent=rows.length+' रिकॉर्ड लोड हुए।';$('results').innerHTML='<div class="empty">Excel तैयार है। अब कोई जानकारी डालकर खोजें।</div>'}catch(err){rows=[];$('status').textContent='Excel पढ़ने में समस्या हुई। सही .xlsx फ़ाइल चुनें।'}});
+async function loadExcel(){ $('status').textContent='GitHub से Excel लोड हो रही है...';try{const url='https://raw.githubusercontent.com/pirutiwari-glitch/samagra/main/FamilyMember%20new%20list11.xlsx?cache='+Date.now();const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const buf=await res.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{defval:''});headers=rows.length?Object.keys(rows[0]):[];familyKey=findKey(['familyid','परिवारसमग्र','परिवारआईडी','परिवार id']);$('status').textContent='GitHub से '+rows.length+' रिकॉर्ड सफलतापूर्वक लोड हुए।';$('results').innerHTML='<div class="empty">डेटा तैयार है। अब कोई जानकारी डालकर खोजें।</div>'}catch(err){rows=[];$('status').textContent='GitHub से डेटा लोड नहीं हुआ। इंटरनेट या Excel फाइल का नाम/स्थान जाँचें।';$('results').innerHTML='<div class="empty">डेटा लोड नहीं हुआ। कृपया थोड़ी देर बाद फिर कोशिश करें।</div>';console.error(err)}}$('reload').onclick=loadExcel;loadExcel();
 function showDetail(r){let html='<div class="detail"><b>पूरी जानकारी</b>';headers.forEach(h=>{const v=String(r[h]??'').trim();if(v)html+='<div><b>'+esc(h)+':</b> '+esc(v)+'</div>'});html+='</div>';return html}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('search').onclick=()=>{if(!rows.length){$('results').innerHTML='<div class="empty">पहले Excel फ़ाइल चुनें।</div>';return}const q={name:$('name').value.trim().toLowerCase(),father:$('father').value.trim().toLowerCase(),samagra:$('samagra').value.trim(),family:$('family').value.trim(),mobile:$('mobile').value.trim()};if(!Object.values(q).some(Boolean)){$('results').innerHTML='<div class="empty">कम-से-कम एक जानकारी लिखें।</div>';return}
